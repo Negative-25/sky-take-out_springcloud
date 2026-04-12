@@ -1,0 +1,108 @@
+server:
+  port: 8080
+
+spring:
+  application:
+    name: sky-server-gateway
+  cloud:
+    nacos:
+      discovery:
+        server-addr: ${SKY_NACOS_SERVER_ADDR:127.0.0.1:8848}
+        namespace: ${SKY_NACOS_NAMESPACE:}
+        group: ${SKY_NACOS_GROUP:DEFAULT_GROUP}
+    gateway:
+      default-filters:
+        - DedupeResponseHeader=Access-Control-Allow-Credentials Access-Control-Allow-Origin
+      globalcors:
+        cors-configurations:
+          '[/**]':
+            allowedOriginPatterns: "*"
+            allowedMethods:
+              - GET
+              - POST
+              - PUT
+              - DELETE
+              - OPTIONS
+            allowedHeaders: "*"
+            allowCredentials: true
+      routes:
+        - id: cart-service
+          uri: lb://sky-cart-service
+          predicates:
+            - Path=/user/shoppingCart/**
+        - id: order-service-user
+          uri: lb://sky-order-service
+          predicates:
+            - Path=/user/order/**
+        - id: order-service-notify
+          uri: lb://sky-order-service
+          predicates:
+            - Path=/notify/**
+        - id: user-base-service-user
+          uri: lb://sky-user-base-service
+          predicates:
+            - Path=/user/user/**
+        - id: user-base-service-address
+          uri: lb://sky-user-base-service
+          predicates:
+            - Path=/user/addressBook/**
+        - id: user-goods-service-category
+          uri: lb://sky-user-goods-query-service
+          predicates:
+            - Path=/user/category/**
+        - id: user-goods-service-dish
+          uri: lb://sky-user-goods-query-service
+          predicates:
+            - Path=/user/dish/**
+        - id: user-goods-service-setmeal
+          uri: lb://sky-user-goods-query-service
+          predicates:
+            - Path=/user/setmeal/**
+        - id: user-goods-service-shop
+          uri: lb://sky-user-goods-query-service
+          predicates:
+            - Path=/user/shop/**
+        - id: admin-order-service-order
+          uri: lb://sky-admin-order-service
+          predicates:
+            - Path=/admin/order/**
+        - id: admin-order-service-report
+          uri: lb://sky-admin-order-service
+          predicates:
+            - Path=/admin/report/**
+        - id: admin-order-service-workspace
+          uri: lb://sky-admin-order-service
+          predicates:
+            - Path=/admin/workspace/**
+        - id: admin-order-service-websocket
+          uri: lb:ws://sky-admin-order-service
+          predicates:
+            - Path=/ws/**
+        - id: admin-operation-service-employee
+          uri: lb://sky-admin-operation-service
+          predicates:
+            - Path=/admin/employee/**
+        - id: admin-operation-service-category
+          uri: lb://sky-admin-operation-service
+          predicates:
+            - Path=/admin/category/**
+        - id: admin-operation-service-dish
+          uri: lb://sky-admin-operation-service
+          predicates:
+            - Path=/admin/dish/**
+        - id: admin-operation-service-setmeal
+          uri: lb://sky-admin-operation-service
+          predicates:
+            - Path=/admin/setmeal/**
+        - id: admin-operation-service-shop
+          uri: lb://sky-admin-operation-service
+          predicates:
+            - Path=/admin/shop/**
+        - id: admin-operation-service-common
+          uri: lb://sky-admin-operation-service
+          predicates:
+            - Path=/admin/common/**
+
+logging:
+  level:
+    org.springframework.cloud.gateway: info

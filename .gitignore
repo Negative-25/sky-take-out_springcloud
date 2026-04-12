@@ -1,0 +1,17 @@
+**/target/
+.mvn_repo/
+.idea
+*.iml
+*.class
+*Test.java
+**/test/
+runtime-logs/
+*.log
+*.out.log
+*.err.log
+*.pem
+*.p12
+*.jks
+*.keystore
+.env
+.env.*
